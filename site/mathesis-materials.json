@@ -1,11 +1,11 @@
 {
-  "schema": "mathesis.materials.v1",
-  "work": "oeis-a157100-five-term-recurrence",
-  "version": 3,
-  "repository_url": "https://github.com/mathesis-papers/oeis-a157100-five-term-recurrence",
-  "site_url": "https://papers.trureturing.org/oeis-a157100-five-term-recurrence/",
   "doi": "10.5281/zenodo.24487651",
   "reading": {},
+  "repository_url": "https://github.com/mathesis-papers/oeis-a157100-five-term-recurrence",
+  "schema": "mathesis.materials.v1",
+  "site_url": "https://papers.trureturing.org/oeis-a157100-five-term-recurrence/",
   "slides": [],
-  "visualizations": []
+  "version": 3,
+  "visualizations": [],
+  "work": "oeis-a157100-five-term-recurrence"
 }
