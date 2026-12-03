@@ -1,0 +1,420 @@
+          A ratio correction and sibling identities for Mathar’s
+                      Catalan-transform recurrence
+                         Haobo Ma                             Wenlin Zhang
+                ChronoAI Pte Ltd, Singapore            National University of Singapore
+                                                        ChronoAI Pte Ltd, Singapore
+
+                                         17 November 2026
+
+
+                                              Abstract
+          Using Mathar’s root-generating-function theorem (2021, Theorem 5 [2]), we give an alter-
+      native coeﬀicient proof of his conjecture in OEIS A157100, revision 14, FORMULA line 11
+      (5 February 2015), for every n ≥ 4. We correct the generating-function ratio accompanying
+      its partial-sum description and extend the calculation to the adjacent sequence A025262: its
+      linear recurrence implies Somos’s bilinear identity by elimination of the index. The same
+      radical identity proves Mathar’s six-term conjecture for A025268 on its fully defined domain
+      n ≥ 6. We also derive the related coeﬀicient formulas, shifted generating functions, and the
+      leading asymptotic constants.
+
+
+1   The recurrence
+                                     P
+Let Ck = 2kk /(k + 1) and C(z) =
+                                                 k                       2
+                                         k≥0 Ck z , so C(z) = 1 + zC(z) . All power series below
+belong to Q[[x]], and differentiation is formal. Define the Catalan transform introduced by Paul
+Barry in A157100 [1] by
+                                                          X
+                             A(x) = (1 + x)C x(1 − x2 ) =        an xn .                      (1)
+                                                                n≥0
+
+Mathar’s FORMULA assertion is explicitly labelled “Conjecture” at revision 14, line 11. It
+states that these coeﬀicients satisfy the displayed five-term recurrence. We prove it on the full
+domain where all five indices are nonnegative. The source gives offset zero but omits the onset;
+n ≥ 4 is this interpretation, rather than an additional quoted condition.
+    Algebraic generating functions can be converted into polynomial-coeﬀicient recurrences by
+differential equations; Ekhad, Yang and Zeilberger [3] describe this method for Mathar’s OEIS
+conjectures. Here the relevant general result is Mathar’s Theorem 5 [2, §4.2, equations (41)–
+(45)], with p = 1 − 4x + 4x3 , q = 2x(1 − x), w = 1, v = −1 and r = 2. The proof below makes
+this specialization explicit and determines the initial values and the precise onset directly.
+
+Theorem 1. The sequence defined by (1) starts with (a0 , a1 , a2 , a3 ) = (1, 2, 3, 6) and satisfies,
+for every integer n ≥ 4,
+
+                  (n + 1)an + (−5n + 1)an−1 + 2(2n − 1)an−2 + 2(2n − 7)an−3
+                                                                                                     (2)
+                                                + 2(−2n + 7)an−4 = 0.
+
+These four initial values and (2) determine the sequence uniquely.
+
+Proof. Put t = x(1 − x2 ), q0 = x(1 − x) and D = 1 − 4x + 4x3 . Since t(0) = 0, substitution into
+the Catalan equation is defined. The series s = 1 − 2tC(t) = 1 − 2q0 A has constant coeﬀicient 1
+
+
+                                                   1
+and satisfies s2 = 1 − 4t = D. Thus it is the unique square root of D with constant coeﬀicient
+1, and
+                                2q0 A = 1 − s,     Ds′ = 21 D′ s.                          (3)
+For the second identity, differentiate s2 = D and multiply by s. Differentiating the first identity
+and multiplying by D now gives
+
+                         2q0 DA′ + 2q0′ DA = − 12 D′ s = − 21 D′ + D′ q0 A.
+
+Consequently,
+                              P (x) xA′ (x) + Q(x) A(x) = 1 − 3x2 ,                            (4)
+where direct polynomial multiplication yields
+
+                         P = (1 − x)D = 1 − 5x + 4x2 + 4x3 − 4x4 ,
+                         Q = Dq0′ − 21 D′ q0 = 1 − 4x + 6x2 − 2x3 − 2x4 .
+
+This calculation takes place in formal series; it requires no analytic convergence or division by
+x.
+   For n ≥ 4 and 0 ≤ j ≤ 4, [xn ]xj (xA′ ) = (n − j)an−j and [xn ]xj A = an−j . The coeﬀicient of
+an−j on the left of (4) is therefore (n − j)Pj + Qj , where Pj = [xj ]P and Qj = [xj ]Q:
+
+                       j                0       1      2       3        4
+                      Pj                1     −5       4       4      −4
+                      Qj                1     −4       6     −2       −2
+                (n − j)Pj + Qj      n + 1 −5n + 1 4n − 2 4n − 14 −4n + 14
+The right side has coeﬀicient zero for these n, proving (2). Expansion of (1) through degree
+three gives the stated initial values. Finally n + 1 ̸= 0 for n ≥ 4, so each successive term is
+uniquely determined.
+
+   For clarity about small indices, extend aj = 0 for j < 0. The left side of (2) then equals
+1n=0 − 31n=2 for every n ≥ 0. Thus the zero-extended homogeneous formula fails at n = 0 and
+n = 2; this does not affect the five nonnegative-index assertion.
+
+
+2   Coeﬀicient formulas and the partial-sum relation
+The adjacent formulas in the source
+                               √ follow without another differential equation argument. Write
+D = 1 − 4x + 4x3 and let s = D denote its square root with constant coeﬀicient one. Set
+                                  1−s                    X
+                          B(x) =      = x(1 − x)A(x) =        bm x m .
+                                    2
+                                                                         m≥1
+
+This is the generating function of the offset-one sequence A025262 [4]. In particular b1 = b2 =
+b3 = 1.
+                                              
+Corollary 2. For n ≥ 0 and m ≥ 1, with kj = 0 for j > k,
+
+                                    X
+                                    n                                  
+                                               n−k               k
+                             an =         (−1)( 2 )                       Ck ,                 (5)
+                                                            ⌊(n − k)/2⌋
+                                    k=0
+                                    ⌊(m−1)/2⌋
+                                      X                               
+                                                        j       m − 2j
+                            bm =                 (−1)                    Cm−2j−1 ,             (6)
+                                                                  j
+                                      j=0
+
+                                    X
+                                    n+1
+                             an =         bm .                                                 (7)
+                                    m=1
+
+
+                                                        2
+The coeﬀicients bm are positive, and an is positive and strictly increasing. Moreover, for m ≥ 4,
+
+                            mbm = 2(2m − 3)bm−1 − 2(2m − 9)bm−3 .                              (8)
+                              P           P             
+Proof. In (1), expand C(t) = k≥0 Ck xk kj=0 (−1)j kj x2j . A contribution to an has n − k = 2j
+                                                                                             
+                                                     In either case j = ⌊(n − k)/2⌋ and n−k
+or 2j + 1, according to which term of 1 + x is used. P                                     2   ≡j
+(mod 2). This proves (5). Likewise B = tC(t) = k≥1 Ck−1 x (1 − x ) ; putting k = m − 2j
+                                                                  k      2 k
+
+gives (6). Terms with j > k vanish by the binomial convention.
+    Since B/x is a power series, the identity A = (B/x)/(1
+                                                         Pm−1 − x) proves (7), including its upper
+index n + 1. Also B − B 2 = x − x3 , whence bm =           i=1 bi bm−i for m ≥ 4. Starting with
+b1 = b2 = b3 = 1, induction proves positivity; (7) gives a0 = 1 and an − an−1 = bn+1 > 0 for
+n ≥ 1. Finally (3) implies
+                                  DB ′ + (2 − 6x2 )B = 1 − 3x2 .
+The coeﬀicient of xm−1 is zero for m ≥ 4 and is mbm + (−4m + 6)bm−1 + (4m − 18)bm−3 , proving
+(8).
+
+   Equation (6) is Kruchinin’s 2013 formula in A025262; (8) is Kotesovec’s 2015 recurrence
+there. The 27 June 2022 comment by Irvine and Mathar in A157100 correctly states the partial-
+sum relation, but the printed generating-function ratio has its direction reversed. With the
+source’s offsets it is
+                           A(x)       1          B(x)
+                                =          ,           = x(1 − x),
+                           B(x)   x(1 − x)       A(x)
+                                                                          e = B/x, the ratio is
+where the first ratio is interpreted in Q((x)). For the zero-based series B
+           e
+instead A/B = 1/(1 − x).
+    There is also a short route from these earlier formulas to the main recurrence. The partial-
+sum relation gives bn+1 = an − an−1 . Substitution into Kotesovec’s recurrence at m = n + 1
+gives
+          (n + 1)(an − an−1 ) − (4n − 2)(an−1 − an−2 ) + (4n − 14)(an−3 − an−4 ) = 0,
+which expands to (2) for n ≥ 4.
+
+
+3     Further consequences of the same radical
+3.1   Somos’s bilinear identity
+The following is the formula signed by Somos on 18 January 2015 in A025262, FORMULA
+line 19, and in A056010 [4, 8].
+
+Corollary 3. For every n ≥ 1,
+
+                  0 = bn (16bn+1 − 64bn+3 + 22bn+4 ) + bn+1 (32bn+2 − 14bn+3 )
+                                                                                               (9)
+                       + bn+2 (16bn+3 − 10bn+4 ) + bn+3 (2bn+3 + bn+4 ).
+
+Proof. Write uj = bn+j for 0 ≤ j ≤ 4. Applying (8) at n + 3 and n + 4 gives
+
+      n(u3 − 4u2 + 4u0 ) = −3u3 + 6u2 + 6u0 ,       n(u4 − 4u3 + 4u1 ) = −4u4 + 10u3 + 2u1 .
+
+Multiply the first right side by u4 −4u3 +4u1 , subtract the second right side times u3 −4u2 +4u0 ,
+and expand. The result is exactly (9). No division is required, so vanishing factors cause no
+exceptional cases.
+
+
+
+
+                                                3
+3.2   Shifted coeﬀicients and row sums
+                                                                         P
+Corollary 4. Let cn = bn+2 for n ≥ 0 and L(x) =                              n≥0 cn x
+                                                                                        n . Then
+
+
+                     B−x    1 − 2x − s    2(1 − x)
+                L=        =            =            ,                                x + L = (1 + xL)2 .    (10)
+                      x 2      2x 2      1 − 2x + s
+Equivalently,
+                                           2        
+                     1−x                   x (1 − x)
+                  L=        C                          ,
+                     1 − 2x                (1 − 2x)2
+                            ⌊n/2⌋
+                            X                X
+                                         min(k+1,n−2k)                                                  (11)
+                                                                i       k+1          n−i
+                 cn =               Ck                   (−1)                                   2n−2k−i .
+                                                                         i         n − 2k − i
+                            k=0              i=0
+                                           P
+Consequently c0 = c1 = 1 and cn = 2cn−1 + n−2i=0 ci cn−2−i for n ≥ 2. These are the coeﬀicients
+of A056010, and (9) holds with bj replaced by cj for every n ≥ 0. The row sums of A176703,
+indexed from row zero, are bn+1 .
+
+Proof. Substitute B = x + x2 L into B − B 2 = x − x3 and cancel x2 ; this gives (10), its
+recurrence and the initial values. Writing the same quadratic as (1 − 2x)L = (1 − x) + x2 L2
+and substituting the Catalan equation gives (11); the rationalized
+                                                              P          form in (10) follows from
+(1 − 2x)2 − D = 4x2 (1 − x). Its sum follows by expanding k≥0 Ck x2k (1 − x)k+1 (1 − 2x)−2k−1 .
+The bilinear statement follows from Corollary 3 with n replaced by n + 2. For the row sums,
+Pn−1 the row polynomials from A176703 [7] by f0 (y) = 1, f1 (y) = y, f2 (y) = 1 and fn (y) =
+define
+   i=0 fi (y)fn−1−i (y) for n ≥ 3. At y = 1 this is exactly the defining convolution for bn+1 , with
+the same three initial values; induction proves the assertion.
+
+    These deductions prove the algebraic and shifted-coeﬀicient statements in A056010, not its
+lattice-path interpretation or its determinant claims. The polynomial change Y = −B also gives
+Y 2 + Y = x3 − x, the curve equation in Somos’s 2023 comment in A025262. This change alone
+asserts no relation to an elliptic divisibility sequence.
+
+3.3   The neighboring six-term conjecture
+The coeﬀicient argument
+                 Pd       has a useful general form, which is a specialization of Mathar’s
+                                                                                     P     Theo-
+                                                                            √
+rem 5. If p(x) = j=0 pj x ∈ Q[x] has p(0) = 1, degree d, and U = (1 − p)/2 = n≥1 un xn ,
+                           j
+
+with the square root of constant coeﬀicient one, then
+
+                                                         X
+                                                         d
+                        ′
+                   pU       − 12 p′ U = − 41 p′ ,              pj (n − 3j
+                                                                       2 )un−j = 0             (n > d).     (12)
+                                                         j=0
+
+The first identity follows by differentiating (1 − 2U )2 = p; the second is its coeﬀicient of xn−1 :
+the two contributions are pj (n − j)un−j and − 21 jpj un−j .
+                                                       Pn−1
+Corollary 5. Let d1 = d2 = d3 = d4 = 1 and dn = i=1           di dn−i for n ≥ 5, as in A025268 [6].
+Its generating function is
+                                                   √
+                                   X           1 − 1 − 4x + 4x3 + 8x4
+                                           n
+                          U (x) =     dn x =                              .
+                                                            2
+                                           n≥1
+
+For n ≥ 5 it satisfies Kotesovec’s recurrence
+
+                Rn := ndn − (4n − 6)dn−1 + (4n − 18)dn−3 + 8(n − 6)dn−4 = 0.                                (13)
+
+
+                                                               4
+For n ≥ 6 it satisfies Mathar’s conjecture, signed 25 January 2015 in A025268, revision 27,
+FORMULA line 8:
+                    ndn + (n + 1)dn−1 + 10(−2n + 5)dn−2 + 2(2n − 9)dn−3
+                                                                                              (14)
+                       + 2(14n − 79)dn−4 + 40(n − 7)dn−5 = 0.
+
+Proof. The initial values and convolution give U − U 2 = x − x3 − 2x4 . The root with constant
+coeﬀicient zero is the displayed U . Apply (12) with p = 1 − 4x + 4x3 + 8x4 to obtain (13).
+Expanding Rn + 5Rn−1 gives (14). Both shorter identities hold when n ≥ 6, which is also the
+full domain of six positive indices.
+
+    This deduction uses the shorter recurrence posted by Kotesovec on the same day as Mathar’s
+conjecture; the identities are not presented as new recurrence formulas. Both sources omit an
+onset. With d0 = 0, the left side of (14) at n = 5 is −40, rather than zero; the zero-extended
+formula at that index was not asserted in the source.
+    Adamson’s two constructions follow from the same convolution. For A025262 put en = bn+1 ;
+for A025268 put en = dn+1 . The initial blocks are three or four ones. Splitting off the last term
+of the convolution gives, after that block,
+
+                                                 X
+                                                 n−2
+                                   en = en−1 +         ej en−1−j ,
+                                                 j=0
+
+because e0 = 1. This is precisely the source’s Φ construction with its zero-based indexing.
+
+3.4   Leading asymptotic constants
+Corollary 6. Let ρ be the unique zero of D = 1 − 4x + 4x3 in (1/4, 1/3). Then
+                                     √
+                                       3 − 8ρ −n −3/2
+                                bn ∼     √    ρ n      ,
+                                       4 π
+                                        √                                                     (15)
+                                          3 − 8ρ
+                               an ∼ √             ρ−n n−3/2 .
+                                     4 πρ(1 − ρ)
+
+Proof. The three roots of D lie in (−2, −1), (1/4, 1/3) and (3/4, 1), by sign changes in these
+disjoint intervals; thus ρ is the unique root of smallest modulus, and is simple. Factoring at ρ
+gives                   p          p                                     
+                          D(x) = −ρD′ (ρ)(1 − x/ρ)1/2 1 + O(1 − x/ρ) .
+The branch with value one at zero continues to a slit neighborhood of the closed disc of radius ρ;
+the other two roots have larger modulus. The square-root  √ transfer theorem [9, Theorems VI.1
+                              √
+and VI.4], with Γ(−1/2) = −2 π, applied to B = (1 − D)/2 gives the first equivalent. Since
+D(ρ) = 0, −ρD′ (ρ) = 3 − 8ρ > 0. Multiplication by 1/[x(1 − x)], analytic at ρ, gives the
+second.
+
+    The first equivalent is Kotesovec’s 5 June 2022 formula in A025262: ρ−1 = 4 − 4ρ2 , and the
+trigonometric expression printed there lies in (1/4, 1/3) and solves D(ρ) = 0 by the triple-angle
+identity. The second equivalent is a consequence for the partial sums, not a conjecture posed in
+the source.
+
+
+
+
+                                                 5
+4   Coverage and verification
+
+ Source statement                    Coverage
+ A157100 five-term conjecture        Reproved; prior proof framework: Mathar (2021), Theorem 5;
+                                     explicit coeﬀicients and onset in Theorem 1.
+ A157100 binomial formula            Proved in (5).
+ A157100 partial sums and ratio      Partial sums proved in (7); printed ratio refuted-and-corrected by
+ comment                             A/B = 1/[x(1 − x)]. The partial-sum identification is already in
+                                     the source’s 2022 comment.
+ A025262 quadratic equation and      Reproved in the proof of Corollary 2; the quadratic formula is
+ convolution                         credited to Somos (2000).
+ A025262 binomial formula and lin-   Reproved in (6) and (8); prior formulas of Kruchinin (2013) and
+ ear recurrence                      Kotesovec (2015).
+ A025262 and A056010 bilinear for-   Proved in Corollaries 3–4; formula due to Somos (2015), obtained
+ mula                                from Kotesovec’s linear recurrence.
+ A025262 and A025268 Adamson         Proved: putting en = bn+1 or dn+1 gives en = en−1 +
+                                     P  n−2
+ constructions                          j=0 ej en−1−j for n ≥ 3 or n ≥ 4, after three or four initial
+                                     ones, respectively.
+ A176703 row sums; A056010 shifts    Proved in Corollary 4; the source’s algebraic identities are red-
+ and g.f.                            erived with their offsets.
+ A025268 six-term conjecture         Proved for n ≥ 6 in Corollary 5, using the shorter Kotesovec
+                                     (2015) formula; its general mechanism is Mathar (2021).
+ A025262 asymptotic; A157100 con-    Prior formula of Kotesovec (2022) rederived in Corollary 6; the
+ sequence                            A157100 consequence is not posed in the source.
+ A025262 curve equation              Proved by Y = −B; no elliptic-divisibility claim follows from that
+                                     substitution alone.
+ A025262 ascent sequences            Prior proof cited: Callan (2019), §6, Theorem 5 [11], including
+                                     the offset bn+1 for objects of length n.
+ A056010 path interpretation and     Not covered by these coeﬀicient proofs. Its alternative Catalan
+ generalized Somos-5 number wall     form and binomial sum are proved in (11).
+ A157100      Hankel    transform;   Not covered by the coeﬀicient argument. Barry (2019), Exam-
+ A157101 and its linked Somos        ple 45 [5, 10], gives related A157101 Hankel context; no new
+ variants                            assertion about these determinants is made. Yura (2014), §3,
+                                     and Barry (2023), §8 [12, 13], give the related A025262/A056010
+                                     elliptic and Hankel constructions.
+
+    The pinned Lean source MatharA157100FiveTermRecurrence.lean defines A by (1), defines
+a as its rational coeﬀicients, and its declaration result proves claim, exactly (2) for n ≥ 4.
+The declaration cat_ode in the pinned dependency A308815DFiniteRecurrence.lean proves
+x(1 − 4x)C ′ + (1 − 2x)C = 1; its euler_coeff proves [xn ](xF ′ ) = n[xn ]F . The initial values and
+uniqueness in Theorem 1, Corollaries 2–6, the ratio correction and the general identity (12) have
+written proofs; they are separate from the statement of result. The accompanying verify.py
+uses integer arithmetic to compare the Catalan substitution, quadratic convolution and recur-
+rence, and checks the displayed bilinear, shifted, row-sum and A025268 identities. Its ranges and
+exact polynomial checks are specified in the accompanying README.md and verification.json.
+These are finite checks alongside the all-index proofs above.
+
+
+References
+ [1] OEIS Foundation Inc., A157100, entry by Paul Barry, five-term conjecture by R. J. Mathar
+     (5 February 2015), revision 14 (22 September 2025), FORMULA; ratio comment (27 June 2022).
+     https://oeis.org/A157100.
+
+ [2] R. J. Mathar, P-finite recurrences from generating functions with roots of polynomials,
+     arXiv:2109.02112v1 (2021), §4.2, Theorem 5. https://arxiv.org/abs/2109.02112v1.
+
+
+                                                  6
+ [3] S. B. Ekhad, M. Yang and D. Zeilberger, Automated proofs of many conjectured recurrences in the
+     OEIS made by R. J. Mathar, arXiv:1707.04654v2 (2017). https://arxiv.org/abs/1707.04654v2.
+
+ [4] OEIS Foundation Inc., A025262, entry by Clark Kimberling, revision 76 (5 November 2025), FOR-
+     MULA; contributions of M. Somos (2000), V. Kruchinin (2013), V. Kotesovec (2015). https:
+     //oeis.org/A025262.
+
+ [5] OEIS Foundation Inc., A157101, entry by Paul Barry, revision 13 (22 September 2025). https:
+     //oeis.org/A157101.
+
+ [6] OEIS Foundation Inc., A025268, entry by Clark Kimberling, revision 27 (4 February 2025), FOR-
+     MULA; conjecture of R. J. Mathar and generating function and recurrence of V. Kotesovec (25 Jan-
+     uary 2015). https://oeis.org/A025268.
+
+ [7] OEIS Foundation Inc., A176703, entry by Roger L. Bagula, revision 13 (26 January 2024), FOR-
+     MULA and row sums. https://oeis.org/A176703.
+
+ [8] OEIS Foundation Inc., A056010, entry by Michael Somos, revision 58 (23 July 2026), FORMULA.
+     https://oeis.org/A056010.
+
+ [9] P. Flajolet and R. Sedgewick, Analytic Combinatorics, Cambridge University Press, 2009, Chap-
+     ter VI, Theorems VI.1 and VI.4. https://algo.inria.fr/flajolet/Publications/book.pdf.
+
+[10] P. Barry, Generalized Catalan recurrences, Riordan arrays, elliptic curves, and orthogonal polyno-
+     mials, arXiv:1910.00875v1 (2019), Example 45, p. 33. https://arxiv.org/abs/1910.00875v1.
+
+[11] D. Callan, On Ascent, Repetition and Descent Sequences, arXiv:1911.02209v1 (2019), §6, Theorem 5.
+     https://arxiv.org/abs/1911.02209v1.
+
+[12] F. Yura, Hankel Determinant Solution for Elliptic Sequence, arXiv:1411.6972v2 (2014), §3. https:
+     //arxiv.org/abs/1411.6972v2.
+
+[13] P. Barry, Integer sequences from elliptic curves, arXiv:2306.05025v2 (2023), §8. https://arxiv.
+     org/abs/2306.05025v2.
+
+© 2026 Haobo Ma and Wenlin Zhang. Licensed under Creative Commons Attribution 4.0 International
+(CC BY 4.0).
+
+
+
+
+                                                  7
+
